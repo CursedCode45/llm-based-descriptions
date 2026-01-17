@@ -88,7 +88,7 @@ curl -X 'POST' \
 }'
 ```
 ---
-```c
+```
 curl -X 'POST' \
   'http://localhost:8000/generate' \
   -H 'accept: application/json' \
