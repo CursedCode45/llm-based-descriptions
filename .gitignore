@@ -1,0 +1,75 @@
+# ----------------------------
+# Python
+# ----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ----------------------------
+# Virtual Environments
+# ----------------------------
+venv/
+env/
+.env/
+.env.*      # For multiple environment files
+
+# ----------------------------
+# Pip / Conda
+# ----------------------------
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+
+# ----------------------------
+# Logs and temp files
+# ----------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+
+# ----------------------------
+# IDEs / Editors
+# ----------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ----------------------------
+# Jupyter Notebooks
+# ----------------------------
+.ipynb_checkpoints/
+
+# ----------------------------
+# Database / Cache
+# ----------------------------
+*.sqlite3
+*.db
+*.cache
+
+# ----------------------------
+# Secrets / API keys
+# ----------------------------
+secrets.json
+config.yaml
+*.env
+
+# ----------------------------
+# FastAPI / LLM Specific
+# ----------------------------
+# If you store model weights or downloaded LLMs
+models/
+weights/
+*.pt
+*.bin
+*.h5
+
+# ----------------------------
+# OS files
+# ----------------------------
+.DS_Store
+Thumbs.db
