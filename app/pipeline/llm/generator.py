@@ -8,14 +8,20 @@ from app.models.schemas.llm import (
     GeneratedOutput,
     OutputLLM
 )
+from app.exceptions.llm import NegativeNumVariantsError, EmptyTopicError
 
 
 def generate(instructions: RequestGenerate) -> GeneratedOutput:
+    if instructions.num_variants <= 0:
+        raise NegativeNumVariantsError("Number of variants must be greater than 0")
+
+    if not instructions.topic:
+        raise EmptyTopicError("Topic cannot be empty")
+
     most_recent_error = None
     for i in range(settings.llm_max_retries):
         try:
-            if instructions.num_variants <= 0:
-                return GeneratedOutput(sentences=[])
+
 
             llm_prompt = f"""Write short sentences with these instructions:
             - Topic: {instructions.topic}

@@ -31,7 +31,7 @@ class Settings:
     @classmethod
     def create(cls):
         api_key = os.getenv("OPEN_AI_KEY")
-        base_url = os.getenv("OPEN_AI_BASE_URL")
+        base_url = os.getenv("OPEN_AI_BASE_URL") if os.getenv("OPEN_AI_BASE_URL") else None
         model = "gpt-5.2"
 
         # LLM generate settings

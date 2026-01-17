@@ -1,15 +1,15 @@
-from fastapi import Depends, HTTPException
+from fastapi import Depends
 from app.models.schemas.llm import ResponseRetrieve, Variant, Summary
 from app.dependencies import get_db
 from sqlalchemy.orm import Session
 from app.models.db.llm import RequestModel
-
+from app.exceptions.base import NotFoundError
 
 
 def get_variants(request_id: int, db: Session=Depends(get_db)) -> ResponseRetrieve:
     request = db.get(RequestModel, request_id)
     if not request:
-        raise HTTPException(status_code=404, detail="Request not found")
+        raise NotFoundError('Request not found')
 
     variants_formated = [Variant(
         id=f"var-{x.id}",

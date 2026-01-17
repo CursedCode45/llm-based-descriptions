@@ -28,6 +28,8 @@ def generate_variants(generate_request: RequestGenerate, db: Session = Depends(g
 )
 def retrieve_variants(request_id: int, db: Session=Depends(get_db)) -> ResponseRetrieve:
     try:
+        if request_id <= 0:
+            raise HTTPException(status_code=404, detail="Request ID is invalid")
         return get_variants(request_id, db)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
